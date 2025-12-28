@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}Товары (Админ){% endblock %}
+
+{% block content %}
+  <h1>Товары (админ)</h1>
+
+  <p>
+    <a href="{% url 'shop:product_list' %}">← На сайт</a>
+    |
+    <a href="{% url 'shop:admin_product_add' %}">+ Добавить товар</a>
+  </p>
+
+  <table class="table">
+    <tr>
+      <th>Название</th>
+      <th>Цена</th>
+      <th>Склад</th>
+      <th></th>
+    </tr>
+    {% for p in products %}
+      <tr>
+        <td>{{ p.name }}</td>
+        <td>{{ p.price }}</td>
+        <td>{{ p.stock }}</td>
+        <td>
+          <a href="{% url 'shop:admin_product_edit' p.id %}">Изменить</a>
+        </td>
+      </tr>
+    {% empty %}
+      <tr><td colspan="4">Товаров нет</td></tr>
+    {% endfor %}
+  </table>
+{% endblock %}

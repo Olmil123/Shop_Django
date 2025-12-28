@@ -1,0 +1,56 @@
+{% extends 'base.html' %}
+
+{% block title %}Каталог товаров{% endblock %}
+
+{% block content %}
+<h1 class="page-title catalog-title">Каталог товаров</h1>
+
+{% if messages %}
+    <ul class="messages">
+        {% for message in messages %}
+            <li class="{% if message.tags %}{{ message.tags }}{% endif %}">
+                {{ message }}
+            </li>
+        {% endfor %}
+    </ul>
+{% endif %}
+
+<div class="balance-info">
+    {% if user.is_authenticated %}
+        Ваш баланс: <strong>{{ user.wallet }}</strong> Kč
+    {% else %}
+        Вы не авторизованы. Только просмотр товаров.
+    {% endif %}
+</div>
+
+<div class="product-grid">
+    {% for product in products %}
+        <article class="product-card">
+            <h3>{{ product.name }}</h3>
+
+            {% if product.image %}
+                <img src="{{ product.image.url }}" alt="" class="product-image">
+            {% endif %}
+
+            <div class="product-price">{{ product.price }} Kč</div>
+            <div class="product-stock">На складе: {{ product.stock }}</div>
+            <div class="product-description">
+                {{ product.description }}
+            </div>
+
+            {% if user.is_authenticated %}
+                <form method="post" action="{% url 'shop:buy' product.pk %}">
+                    {% csrf_token %}
+                    <input type="number" name="quantity" value="1" min="1">
+                    <button type="submit" class="btn btn-primary">Купить</button>
+                </form>
+            {% else %}
+                <p class="product-auth-hint">Войдите, чтобы купить товар.</p>
+            {% endif %}
+        </article>
+    {% empty %}
+        <p>Товаров пока нет</p>
+    {% endfor %}
+</div>
+
+{% endblock %}
