@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}Возвраты (Admin){% endblock %}
+
+{% block content %}
+<h1>Возвраты</h1>
+
+{% if returns %}
+  <ul>
+    {% for r in returns %}
+      <li style="margin-bottom: 16px;">
+        <b>Покупка #{{ r.purchase.id }}</b> —
+        {{ r.purchase.user.username }} —
+        {{ r.purchase.product.name }} x{{ r.purchase.quantity }}
+
+        <form action="{% url 'shop:admin_return_approve' r.id %}" method="post" style="display:inline;">
+          {% csrf_token %}
+          <button type="submit">Подтвердить</button>
+        </form>
+
+        <form action="{% url 'shop:admin_return_decline' r.id %}" method="post" style="display:inline;">
+          {% csrf_token %}
+          <button type="submit">Отклонить</button>
+        </form>
+      </li>
+    {% endfor %}
+  </ul>
+{% else %}
+  <p>Нет запросов на возврат!</p>
+{% endif %}
+
+{% endblock %}

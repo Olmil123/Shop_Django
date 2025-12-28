@@ -1,0 +1,58 @@
+{% extends 'base.html' %}
+
+{% block title %}Мои покупки{% endblock %}
+
+{% block content %}
+<h1 class="page-title">Мои покупки</h1>
+   <a href="{% url 'shop:product_list' %}" class="btn btn-primary btn-back">
+    ← Назад в каталог
+</a>
+
+{% if messages %}
+    <ul class="messages">
+        {% for message in messages %}
+            <li class="{% if message.tags %}{{ message.tags }}{% endif %}">
+                {{ message }}
+            </li>
+        {% endfor %}
+    </ul>
+{% endif %}
+
+{% if purchases %}
+    <div class="product-grid">
+        {% for purchase in purchases %}
+            <article class="product-card">
+                <h3>{{ purchase.product.name }}</h3>
+
+                {% if purchase.product.image %}
+                    <img src="{{ purchase.product.image.url }}" alt="" class="product-image">
+                {% endif %}
+
+                <div class="product-price">
+                    {{ purchase.product.price }} Kč за шт.
+                </div>
+                <div class="product-stock">
+                    Куплено: {{ purchase.quantity }} шт.
+                </div>
+                <div class="product-description">
+                    Дата покупки: {{ purchase.created_at|date:"d.m.Y H:i" }}
+                </div>
+
+
+            {% if purchase.return_request %}
+    <p class="product-auth-hint">Возврат уже запрошен (ожидает решения)</p>
+{% else %}
+                
+            <form method="post" action="{% url 'shop:return_request' purchase.id %}">
+                {% csrf_token %}
+                 <button type="submit" class="btn btn-primary">Вернуть товар </button>
+                </form>
+               {% endif %}
+            </article>
+        {% endfor %}
+    </div>
+{% else %}
+    <p>Вы ещё ничего не покупали!</p>
+{% endif %}
+
+{% endblock %}

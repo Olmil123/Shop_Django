@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+
+{% block title %}Вход{% endblock %}
+
+{% block content %}
+<div class="auth-wrapper">
+    <h1 class="auth-title">Вход</h1>
+
+    {% if form.errors %}
+        <ul class="messages">
+            <li class="error">Неверное имя пользователя или пароль.</li>
+        </ul>
+    {% endif %}
+
+    <form method="post" class="auth-form">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit" class="btn btn-primary">Войти</button>
+    </form>
+
+    <div class="auth-link">
+        Нет аккаунта?
+        <a href="{% url 'shop:register' %}">Зарегистрироваться</a>
+    </div>
+</div>
+{% endblock %}

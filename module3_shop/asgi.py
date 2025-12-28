@@ -1,5 +1,5 @@
 """
-ASGI config for ShopProject project.
+ASGI config for module3_shop project.
 
 It exposes the ASGI callable as a module-level variable named ``application``.
 
@@ -11,6 +11,6 @@ import os
 
 from django.core.asgi import get_asgi_application
 
-os.environ.setdefault('DJANGO_SETTINGS_MODULE', 'ShopProject.settings')
+os.environ.setdefault('DJANGO_SETTINGS_MODULE', 'module3_shop.settings')
 
 application = get_asgi_application()
